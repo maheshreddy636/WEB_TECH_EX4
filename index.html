@@ -82,59 +82,12 @@
              NAVIGATION
         ========================== -->
 
-        <nav>
-
+        <nav aria-label="Main navigation">
             <ul>
-
-                <li>
-
-                    <a href="#">HOME</a>
-
-                    <ul class="dropdown">
-
-                        <li><a href="#">Private Residences</a></li>
-
-                        <li><a href="#">Luxury Interiors</a></li>
-
-                        <li><a href="#">Signature Spaces</a></li>
-
-                        <li><a href="#">Bespoke Collections</a></li>
-
-                    </ul>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#">THE ATELIER</a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#">PROJECTS</a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#">PHILOSOPHY</a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="#">CONTACT</a>
-
-                </li>
-
-
+                <li><a href="#studio">THE STUDIO</a></li>
+                <li><a href="#portal">CLIENT PORTAL</a></li>
+                <li><a href="#footer">ABOUT</a></li>
             </ul>
-
         </nav>
 
     </header>
@@ -147,7 +100,7 @@
 
     <main>
 
-        <section class="hero">
+        <section class="hero" id="studio">
 
 
             <!-- Background Overlay -->
@@ -262,7 +215,7 @@
              CLIENT PORTAL
         ========================== -->
 
-        <section class="client-portal">
+        <section class="client-portal" id="portal">
 
 
             <div class="portal-heading">
@@ -334,7 +287,7 @@
                     </p>
 
 
-                    <form>
+                    <form autocomplete="off">
 
 
                         <label for="username">
@@ -381,6 +334,7 @@
                         >
 
 
+                        <p role="status"></p>
                     </form>
 
 
@@ -427,7 +381,7 @@
                     </p>
 
 
-                    <form>
+                    <form autocomplete="off">
 
 
                         <label for="name">
@@ -490,6 +444,7 @@
                         >
 
 
+                        <p role="status"></p>
                     </form>
 
 
@@ -517,7 +472,7 @@
          FOOTER
     ========================== -->
 
-    <footer>
+    <footer id="footer">
 
 
         <div class="footer-main">
@@ -594,6 +549,15 @@
     </footer>
 
 
+<script>
+document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        form.querySelector('[role="status"]').textContent = "Demo complete. No account data is sent or saved.";
+        form.reset();
+    });
+});
+</script>
 </body>
 
 </html>
